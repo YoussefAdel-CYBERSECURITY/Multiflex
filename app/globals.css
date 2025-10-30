@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 20, 20, 20;
+  --background-end-rgb: 0, 0, 0;
+  --accent-red: 220, 38, 38;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: #000000;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Override Tailwind defaults for red and black theme */
+@layer base {
+  * {
+    @apply border-red-900;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-white;
+  }
+  
+  p, span, div {
+    @apply text-gray-100;
+  }
+  
+  a {
+    @apply text-red-500 hover:text-red-400;
+  }
+}
+
+/* Custom red and black theme utilities */
+@layer utilities {
+  .bg-primary {
+    background-color: #000000;
+  }
+  
+  .bg-secondary {
+    background-color: #1a1a1a;
+  }
+  
+  .bg-accent {
+    background-color: rgb(var(--accent-red));
+  }
+  
+  .text-primary {
+    color: #ffffff;
+  }
+  
+  .text-secondary {
+    color: #e5e5e5;
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .animate-slideIn {
+    animation: slideIn 0.5s ease-out;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes slideIn {
+  0% {
+    width: 0;
+    opacity: 0;
+  }
+  100% {
+    width: 2rem;
+    opacity: 1;
+  }
+}
